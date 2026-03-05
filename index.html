@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Event Schedule</title>
+    <style>
+        /* Basic CSS for a clean, modern, and responsive design */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f7f6;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background-color: #007bff;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            border-radius: 8px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.5em;
+        }
+
+        #search {
+            margin-bottom: 30px;
+            text-align: center;
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+        }
+
+        #search label {
+            font-weight: bold;
+            margin-right: 10px;
+            color: #555;
+        }
+
+        #search input[type="text"] {
+            width: 80%;
+            max-width: 400px;
+            padding: 10px 15px;
+            font-size: 1em;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            margin-right: 10px;
+        }
+
+        #schedule-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .schedule-item {
+            background-color: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 15px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+            display: flex;
+            align-items: center;
+            transition: transform 0.2s ease-in-out;
+        }
+
+        .schedule-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .schedule-item .time {
+            flex-shrink: 0;
+            width: 120px;
+            font-size: 1.1em;
+            font-weight: bold;
+            color: #007bff;
+            text-align: right;
+            padding-right: 15px;
+            border-right: 2px solid #007bff;
+            margin-right: 15px;
+        }
+
+        .schedule-item .details {
+            flex-grow: 1;
+        }
+
+        .schedule-item .details h3 {
+            margin-top: 0;
+            margin-bottom: 8px;
+        }
+
+        .schedule-item.talk .details h3 {
+            color: #0056b3; /* Standard talk color */
+        }
+
+        .schedule-item.lunch .time,
+        .schedule-item.lunch .details h3 {
+            color: #28a745; /* Green for lunch */
+        }
+
+        .schedule-item.transition .time,
+        .schedule-item.transition .details h3 {
+            color: #ffc107; /* Yellow for transition */
+        }
+
+        .schedule-item .description {
+            font-size: 0.9em;
+            color: #555;
+            margin-top: 10px;
+        }
+
+        .schedule-item .speakers,
+        .schedule-item .categories {
+            font-size: 0.9em;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .schedule-item .categories strong {
+            color: #333;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 10px;
+            }
+            .schedule-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .schedule-item .time {
+                width: 100%;
+                text-align: left;
+                padding-right: 0;
+                border-right: none;
+                border-bottom: 2px solid #007bff;
+                margin-right: 0;
+                margin-bottom: 10px;
+            }
+            #search input[type="text"] {
+                width: 100%;
+                margin-bottom: 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+            .schedule-item {
+                padding: 10px;
+            }
+            .schedule-item .details h3 {
+                font-size: 1.1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Tech Talks Day 2026</h1>
+        </header>
+
+        <section id="search">
+            <label for="category-filter">Filter by Category:</label>
+            <input type="text" id="category-filter" placeholder="e.g., Web Development, AI, Backend">
+        </section>
+
+        <section id="schedule">
+            <div id="schedule-items">
+                <!-- Schedule will be rendered here by JavaScript -->
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Placeholder data for the 6 talks
+        const talksData = [
+            {
+                title: "Introduction to Modern Web Development",
+                speakers: ["Alice Smith"],
+                categories: ["Web Development", "JavaScript"],
+                description: "An overview of the latest trends and tools in modern web development, focusing on JavaScript frameworks and best practices."
+            },
+            {
+                title: "Serverless Architectures with Node.js",
+                speakers: ["Bob Johnson", "Charlie Brown"],
+                categories: ["Node.js", "Cloud", "Backend"],
+                description: "Explore how to build scalable and cost-effective applications using serverless technologies and Node.js."
+            },
+            {
+                title: "Data Visualization Techniques",
+                speakers: ["Diana Prince"],
+                categories: ["Data Science", "Visualization", "Analytics"],
+                description: "Learn effective ways to visualize data for better insights and communication, using popular libraries."
+            },
+            {
+                title: "AI and Machine Learning Fundamentals",
+                speakers: ["Ethan Hunt"],
+                categories: ["AI", "Machine Learning", "Data"],
+                description: "A foundational dive into the core concepts of Artificial Intelligence and Machine Learning."
+            },
+            {
+                title: "Building Resilient APIs",
+                speakers: ["Fiona Glenanne"],
+                categories: ["Backend", "API Design", "Microservices"],
+                description: "Strategies and patterns for designing and implementing robust and fault-tolerant APIs."
+            },
+            {
+                title: "Best Practices for UI/UX Design",
+                speakers: ["George Jetson", "Jane Jetson"],
+                categories: ["UI/UX", "Design", "Frontend"],
+                description: "Key principles and actionable advice for creating user-friendly and engaging interfaces."
+            }
+        ];
+
+        // Event timing configurations
+        const eventStartTime = { hour: 10, minute: 0 }; // Event starts at 10:00 AM
+        const talkDurationMinutes = 60;             // Each talk is 60 minutes
+        const transitionMinutes = 10;               // 10 minute transition between sessions
+        const lunchBreakMinutes = 60;               // 1 hour lunch break
+        const numTalks = talksData.length;
+        const lunchBreakAfterTalkIndex = 2;         // Lunch break occurs after the 3rd talk (index 2)
+
+        // Helper function to add minutes to a time object
+        function addMinutes(timeObj, minutes) {
+            let totalMinutes = timeObj.hour * 60 + timeObj.minute + minutes;
+            let newHour = Math.floor(totalMinutes / 60) % 24; // Use modulo 24 for times crossing midnight (though unlikely here)
+            let newMinute = totalMinutes % 60;
+            return { hour: newHour, minute: newMinute };
+        }
+
+        // Helper function to format time as HH:MM
+        function formatTime(timeObj) {
+            return `${timeObj.hour.toString().padStart(2, '0')}:${timeObj.minute.toString().padStart(2, '0')}`;
+        }
+
+        // Function to create the full schedule (talks, breaks, transitions)
+        function createSchedule() {
+            let currentTime = { ...eventStartTime };
+            const schedule = [];
+
+            for (let i = 0; i < numTalks; i++) {
+                const talk = talksData[i];
+                const talkStartTime = { ...currentTime };
+                const talkEndTime = addMinutes(currentTime, talkDurationMinutes);
+
+                schedule.push({
+                    type: 'talk',
+                    ...talk, // Spread talk properties (title, speakers, categories, description)
+                    startTime: formatTime(talkStartTime),
+                    endTime: formatTime(talkEndTime)
+                });
+                currentTime = talkEndTime;
+
+                // Add lunch break after the specified talk index
+                if (i === lunchBreakAfterTalkIndex) {
+                    const lunchStartTime = { ...currentTime };
+                    const lunchEndTime = addMinutes(currentTime, lunchBreakMinutes);
+                    schedule.push({
+                        type: 'lunch',
+                        startTime: formatTime(lunchStartTime),
+                        endTime: formatTime(lunchEndTime),
+                        title: 'Lunch Break'
+                    });
+                    currentTime = lunchEndTime;
+                }
+
+                // Add transition time if it's not the last event in the schedule
+                const isLastTalk = (i === numTalks - 1);
+                if (!isLastTalk) { // Only add transition if it's not the very last talk
+                    const transitionStartTime = { ...currentTime };
+                    const transitionEndTime = addMinutes(currentTime, transitionMinutes);
+                    schedule.push({
+                        type: 'transition',
+                        startTime: formatTime(transitionStartTime),
+                        endTime: formatTime(transitionEndTime),
+                        title: 'Transition Time'
+                    });
+                    currentTime = transitionEndTime;
+                }
+            }
+            return schedule;
+        }
+
+        // Generate the schedule once
+        const scheduleItems = createSchedule();
+
+        // Function to render the schedule (and apply filters)
+        function renderSchedule(items, filterCategories = []) {
+            const scheduleContainer = document.getElementById('schedule-items');
+            scheduleContainer.innerHTML = ''; // Clear previous content
+
+            const filteredItems = items.filter(item => {
+                if (item.type === 'talk') {
+                    if (filterCategories.length === 0) {
+                        return true; // Show all talks if no filter is applied
+                    }
+                    // Check if any of the item's categories match any of the filter categories (case-insensitive)
+                    return item.categories.some(category =>
+                        filterCategories.some(filterCat => category.toLowerCase() === filterCat.toLowerCase())
+                    );
+                }
+                return true; // Always show lunch and transitions
+            });
+
+            if (filteredItems.length === 0) {
+                scheduleContainer.innerHTML = '<p>No talks found matching your filter criteria.</p>';
+                return;
+            }
+
+            filteredItems.forEach(item => {
+                const scheduleItemDiv = document.createElement('div');
+                scheduleItemDiv.classList.add('schedule-item');
+                scheduleItemDiv.classList.add(item.type); // 'talk', 'lunch', 'transition'
+
+                let contentHtml = `
+                    <div class="time">${item.startTime} - ${item.endTime}</div>
+                    <div class="details">
+                        <h3>${item.title}</h3>
+                `;
+
+                if (item.type === 'talk') {
+                    contentHtml += `
+                        <p class="speakers"><strong>Speakers:</strong> ${item.speakers.join(', ')}</p>
+                        <p class="categories"><strong>Categories:</strong> ${item.categories.join(', ')}</p>
+                        <p class="description">${item.description}</p>
+                    `;
+                } else {
+                    // For lunch and transition, just show the title
+                    contentHtml += `<p>${item.title}</p>`;
+                }
+
+                contentHtml += `
+                    </div>
+                `;
+                scheduleItemDiv.innerHTML = contentHtml;
+                scheduleContainer.appendChild(scheduleItemDiv);
+            });
+        }
+
+        // Function to update the schedule based on filter input
+        function updateFilter() {
+            const filterInput = document.getElementById('category-filter');
+            const filterText = filterInput.value.trim();
+            // Split by comma, trim each part, and filter out empty strings
+            const selectedCategories = filterText.split(',')
+                                  .map(cat => cat.trim())
+                                  .filter(cat => cat.length > 0);
+
+            renderSchedule(scheduleItems, selectedCategories);
+        }
+
+        // Initial render and event listener setup when the DOM is fully loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            renderSchedule(scheduleItems); // Render all items initially
+
+            const filterInput = document.getElementById('category-filter');
+            filterInput.addEventListener('input', updateFilter); // Update filter on input change
+
+            // Optionally, trigger update on pressing Enter key in the filter input
+            filterInput.addEventListener('keypress', function(event) {
+                if (event.key === 'Enter') {
+                    updateFilter();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
